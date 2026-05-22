@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <title>ToDoTasks</title>
+  <link rel="stylesheet" href="css/index.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>ToDoTasks</h1>
+    <button id="addBtn" class="primary">+ Nouvelle tâche</button>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h2>Non entamées</h2>
+      <ul id="todoList" class="task-list" data-status="todo"></ul>
+    </section>
+    <section class="panel">
+      <h2>En cours</h2>
+      <ul id="doingList" class="task-list" data-status="doing"></ul>
+    </section>
+    <section class="panel">
+      <h2>Terminées</h2>
+      <ul id="doneList" class="task-list" data-status="done"></ul>
+    </section>
+  </main>
+
+  <div id="taskModal" class="modal hidden">
+    <div class="modal-content">
+      <h3 id="modalTitle">Nouvelle tâche</h3>
+      <label for="taskTitle">Titre</label>
+      <input type="text" id="taskTitle" placeholder="Ex: Préparer la réunion" />
+      <label for="taskNotes">Notes (optionnel)</label>
+      <textarea id="taskNotes" rows="3" placeholder="Détails, liens, etc."></textarea>
+      <div class="modal-actions">
+        <button id="cancelModal" class="ghost">Annuler</button>
+        <button id="saveTask" class="primary">Enregistrer</button>
+      </div>
+    </div>
+  </div>
+
+  <template id="taskItemTemplate">
+    <li class="task-item" draggable="true">
+      <div class="swipe-bg">
+        <span class="delete-icon">🗑</span>
+      </div>
+      <div class="task-content">
+        <div class="title-row">
+          <span class="task-title"></span>
+          <select class="status-select">
+            <option value="todo">Non entamée</option>
+            <option value="doing">En cours</option>
+            <option value="done">Terminée</option>
+          </select>
+        </div>
+        <div class="task-notes"></div>
+      </div>
+    </li>
+  </template>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/index.js"></script>
+</body>
+</html>
